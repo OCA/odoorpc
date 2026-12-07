@@ -84,7 +84,7 @@ Supported Odoo server versions
 Supported Python versions
 -------------------------
 
-`OdooRPC` support Python 2.7, 3.7+.
+`OdooRPC` support Python 3.11+.
 
 License
 -------

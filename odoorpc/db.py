@@ -116,14 +116,6 @@ class DB:
 
         The super administrator password is required to perform this method.
 
-        *Python 2:*
-
-        :return: `io.BytesIO`
-        :raise: :class:`odoorpc.error.RPCError` (access denied / wrong database)
-        :raise: `urllib2.URLError` (connection error)
-
-        *Python 3:*
-
         :return: `io.BytesIO`
         :raise: :class:`odoorpc.error.RPCError` (access denied / wrong database)
         :raise: `urllib.error.URLError` (connection error)
@@ -148,8 +140,6 @@ class DB:
         data = self._odoo.json(
             "/jsonrpc", {"service": "db", "method": "dump", "args": args}
         )
-        # Encode to bytes forced to be compatible with Python 3.2
-        # (its 'base64.standard_b64decode()' function only accepts bytes)
         result = encode2bytes(data["result"])
         content = base64.standard_b64decode(result)
         return io.BytesIO(content)
@@ -166,13 +156,6 @@ class DB:
             >>> odoo.db.change_password('new_admin_passwd', SUPER_PWD)
 
         The super administrator password is required to perform this method.
-
-        *Python 2:*
-
-        :raise: :class:`odoorpc.error.RPCError` (access denied)
-        :raise: `urllib2.URLError` (connection error)
-
-        *Python 3:*
 
         :raise: :class:`odoorpc.error.RPCError` (access denied)
         :raise: `urllib.error.URLError` (connection error)
@@ -228,13 +211,6 @@ class DB:
 
         The super administrator password is required to perform this method.
 
-        *Python 2:*
-
-        :raise: :class:`odoorpc.error.RPCError` (access denied)
-        :raise: `urllib2.URLError` (connection error)
-
-        *Python 3:*
-
         :raise: :class:`odoorpc.error.RPCError` (access denied)
         :raise: `urllib.error.URLError` (connection error)
         """
@@ -271,14 +247,6 @@ class DB:
         True
 
         The super administrator password is required to perform this method.
-
-        *Python 2:*
-
-        :return: `True` or `False`
-        :raise: :class:`odoorpc.error.RPCError` (access denied)
-        :raise: `urllib2.URLError` (connection error)
-
-        *Python 3:*
 
         :return: `True` or `False`
         :raise: :class:`odoorpc.error.RPCError` (access denied)
@@ -320,13 +288,6 @@ class DB:
 
         The super administrator password is required to perform this method.
 
-        *Python 2:*
-
-        :raise: :class:`odoorpc.error.RPCError` (access denied / wrong database)
-        :raise: `urllib2.URLError` (connection error)
-
-        *Python 3:*
-
         :raise: :class:`odoorpc.error.RPCError` (access denied / wrong database)
         :raise: `urllib.error.URLError` (connection error)
         """
@@ -365,13 +326,6 @@ class DB:
         >>> odoo.db.list() # doctest: +SKIP
         ['prod', 'test']
 
-        *Python 2:*
-
-        :return: `list` of database names
-        :raise: `urllib2.URLError` (connection error)
-
-        *Python 3:*
-
         :return: `list` of database names
         :raise: `urllib.error.URLError` (connection error)
         """
@@ -400,15 +354,6 @@ class DB:
         >>> odoo.config['timeout'] = timeout_backup
 
         The super administrator password is required to perform this method.
-
-        *Python 2:*
-
-        :raise: :class:`odoorpc.error.RPCError`
-                (access denied / database already exists)
-        :raise: :class:`odoorpc.error.InternalError` (dump file closed)
-        :raise: `urllib2.URLError` (connection error)
-
-        *Python 3:*
 
         :raise: :class:`odoorpc.error.RPCError`
                 (access denied / database already exists)

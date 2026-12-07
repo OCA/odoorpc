@@ -630,10 +630,8 @@ class Reference(BaseField):
         selection = [val[0] for val in self.selection]
         if relation not in selection:
             raise ValueError(
-                
-                    f"The value '{relation}' supplied doesn't match with the possible"
-                    f" values '{selection}' for the '{self.name}' field"
-                
+                f"The value '{relation}' supplied doesn't match with the possible"
+                f" values '{selection}' for the '{self.name}' field"
             )
         return relation
 

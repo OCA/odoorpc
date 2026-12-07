@@ -87,15 +87,6 @@ class Report:
             ...         fileno = report_file.write(report.read())   # Python 3
             ...
 
-        *Python 2:*
-
-        :return: `io.BytesIO`
-        :raise: :class:`odoorpc.error.RPCError` (wrong parameters)
-        :raise: `ValueError`  (received invalid data)
-        :raise: `urllib2.URLError`  (connection error)
-
-        *Python 3:*
-
         :return: `io.BytesIO`
         :raise: :class:`odoorpc.error.RPCError` (wrong parameters)
         :raise: `ValueError`  (received invalid data)
@@ -156,8 +147,6 @@ class Report:
             )
             if "result" not in data and not data["result"].get("result"):
                 raise ValueError("Received invalid data.")
-            # Encode to bytes forced to be compatible with Python 3.2
-            # (its 'base64.standard_b64decode()' function only accepts bytes)
             result = encode2bytes(data["result"]["result"])
             content = base64.standard_b64decode(result)
             return io.BytesIO(content)
@@ -193,13 +182,6 @@ class Report:
             >>> any(data['report_name'] == 'account.report_invoice'
             ...     for data in odoo.report.list()[inv_model])
             True
-
-        *Python 2:*
-
-        :return: `list` of dictionaries
-        :raise: `urllib2.URLError` (connection error)
-
-        *Python 3:*
 
         :return: `list` of dictionaries
         :raise: `urllib.error.URLError` (connection error)

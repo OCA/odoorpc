@@ -47,14 +47,6 @@ class ODOO:
         >>> opener = urllib.request.build_opener(auth_handler)
         >>> odoo = odoorpc.ODOO('example.net', port=80, opener=opener)
 
-    *Python 2:*
-
-    :raise: :class:`odoorpc.error.InternalError`
-    :raise: `ValueError` (wrong protocol, port value, timeout value)
-    :raise: `urllib2.URLError` (connection error)
-
-    *Python 3:*
-
     :raise: :class:`odoorpc.error.InternalError`
     :raise: `ValueError` (wrong protocol, port value, timeout value)
     :raise: `urllib.error.URLError` (connection error)
@@ -276,15 +268,6 @@ class ODOO:
              'jsonrpc': '2.0',
              'result': [{'id': 2, 'name': 'Mitchell Admin'}]}
 
-        *Python 2:*
-
-        :return: a dictionary (JSON response)
-        :raise: :class:`odoorpc.error.RPCError`
-        :raise: `urllib2.HTTPError` (if `params` is not a dictionary)
-        :raise: `urllib2.URLError` (connection error)
-
-        *Python 3:*
-
         :return: a dictionary (JSON response)
         :raise: :class:`odoorpc.error.RPCError`
         :raise: `urllib.error.HTTPError` (if `params` is not a dictionary)
@@ -321,14 +304,6 @@ class ODOO:
 
             >>> response = odoo.http('web/binary/company_logo')
             >>> binary_data = response.read()
-
-        *Python 2:*
-
-        :return: `urllib.addinfourl`
-        :raise: `urllib2.HTTPError`
-        :raise: `urllib2.URLError` (connection error)
-
-        *Python 3:*
 
         :return: `http.client.HTTPResponse`
         :raise: `urllib.error.HTTPError`
@@ -375,13 +350,6 @@ class ODOO:
             >>> odoo.login('db_name', api_key="01abcdef...") # Odoo >= 19.0
             >>> odoo.env.user.name
             'Administrator'
-
-        *Python 2:*
-
-        :raise: :class:`odoorpc.error.RPCError`
-        :raise: `urllib2.URLError` (connection error)
-
-        *Python 3:*
 
         :raise: :class:`odoorpc.error.RPCError`
         :raise: `urllib.error.URLError` (connection error)
@@ -456,14 +424,6 @@ class ODOO:
         >>> odoo.logout()
         True
 
-        *Python 2:*
-
-        :return: `True` if the operation succeed, `False` if no user was logged
-        :raise: :class:`odoorpc.error.RPCError`
-        :raise: `urllib2.URLError` (connection error)
-
-        *Python 3:*
-
         :return: `True` if the operation succeed, `False` if no user was logged
         :raise: :class:`odoorpc.error.RPCError`
         :raise: `urllib.error.URLError` (connection error)
@@ -519,15 +479,6 @@ class ODOO:
             True
             >>> data[0]['name'] == 'YourCompany'
             True
-
-        *Python 2:*
-
-        :return: the result returned by the `method` called
-        :raise: :class:`odoorpc.error.RPCError`
-        :raise: :class:`odoorpc.error.InternalError` (if not logged)
-        :raise: `urllib2.URLError` (connection error)
-
-        *Python 3:*
 
         :return: the result returned by the `method` called
         :raise: :class:`odoorpc.error.RPCError`
@@ -586,15 +537,6 @@ class ODOO:
             >>> data[0]['name'] == 'YourCompany'
             True
 
-        *Python 2:*
-
-        :return: the result returned by the `method` called
-        :raise: :class:`odoorpc.error.RPCError`
-        :raise: :class:`odoorpc.error.InternalError` (if not logged)
-        :raise: `urllib2.URLError` (connection error)
-
-        *Python 3:*
-
         :return: the result returned by the `method` called
         :raise: :class:`odoorpc.error.RPCError`
         :raise: :class:`odoorpc.error.InternalError` (if not logged)
@@ -638,14 +580,6 @@ class ODOO:
     def exec_workflow(self, model, record_id, signal):
         """Execute the workflow `signal` on
         the instance having the ID `record_id` of `model`.
-
-        *Python 2:*
-
-        :raise: :class:`odoorpc.error.RPCError`
-        :raise: :class:`odoorpc.error.InternalError` (if not logged)
-        :raise: `urllib2.URLError` (connection error)
-
-        *Python 3:*
 
         :raise: :class:`odoorpc.error.RPCError`
         :raise: :class:`odoorpc.error.InternalError` (if not logged)
@@ -691,13 +625,6 @@ class ODOO:
         stored sessions, and the :func:`load <odoorpc.ODOO.load>` class method
         to retrieve an already-connected :class:`ODOO <odoorpc.ODOO>` instance.
 
-        *Python 2:*
-
-        :raise: :class:`odoorpc.error.InternalError` (if not logged)
-        :raise: `IOError`
-
-        *Python 3:*
-
         :raise: :class:`odoorpc.error.InternalError` (if not logged)
         :raise: `PermissionError`
         :raise: `FileNotFoundError`
@@ -727,13 +654,6 @@ class ODOO:
 
         Such sessions are stored with the
         :func:`save <odoorpc.ODOO.save>` method.
-
-        *Python 2:*
-
-        :raise: :class:`odoorpc.error.RPCError`
-        :raise: `urllib2.URLError` (connection error)
-
-        *Python 3:*
 
         :raise: :class:`odoorpc.error.RPCError`
         :raise: `urllib.error.URLError` (connection error)
@@ -767,12 +687,6 @@ class ODOO:
         Use the :func:`save <odoorpc.ODOO.save>` and
         :func:`load <odoorpc.ODOO.load>` methods to manage such sessions.
 
-        *Python 2:*
-
-        :raise: `IOError`
-
-        *Python 3:*
-
         :raise: `PermissionError`
         :raise: `FileNotFoundError`
         """
@@ -790,13 +704,6 @@ class ODOO:
             >>> import odoorpc
             >>> odoorpc.ODOO.remove('foo')
             True
-
-        *Python 2:*
-
-        :raise: `ValueError` (if the session does not exist)
-        :raise: `IOError`
-
-        *Python 3:*
 
         :raise: `ValueError` (if the session does not exist)
         :raise: `PermissionError`

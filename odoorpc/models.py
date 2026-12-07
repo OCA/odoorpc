@@ -62,8 +62,7 @@ class MetaModel(type):
         return cls._env
 
 
-# An intermediate class used to associate the 'MetaModel' metaclass to the
-# 'Model' one with a Python 2 and Python 3 compatibility
+# Intermediate class associating the 'MetaModel' metaclass to 'Model'
 BaseModel = MetaModel("BaseModel", (), {})
 
 

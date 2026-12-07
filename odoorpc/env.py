@@ -40,7 +40,7 @@ class Environment:
         self._dirty = weakref.WeakSet()  # set of records updated locally
 
     def __repr__(self):
-        return f"Environment(db={repr(self._db)}, uid={self._uid}, context={self._context})"
+        return f"Environment(db={self._db!r}, uid={self._uid}, context={self._context})"
 
     @property
     def dirty(self):

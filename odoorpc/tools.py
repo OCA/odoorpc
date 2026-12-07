@@ -5,10 +5,7 @@ manage the configuration related to an instance of
 :class:`ODOO <odoorpc.ODOO>`, and some useful helper functions used internally
 in `OdooRPC`.
 """
-try:
-    from collections.abc import MutableMapping
-except ImportError:  # Python 2.7 compatibility
-    from collections.abc import MutableMapping
+from collections.abc import MutableMapping
 import re
 
 from .error import InternalError

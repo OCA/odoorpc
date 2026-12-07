@@ -77,7 +77,7 @@ class RPCError(Error):
         return self.args and self.args[0] or ""
 
     def __repr__(self):
-        return f"{self.__class__.__name__}({repr(self.args[0])})"
+        return f"{self.__class__.__name__}({self.args[0]!r})"
 
 
 class InternalError(Error):
