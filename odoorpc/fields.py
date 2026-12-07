@@ -6,7 +6,6 @@ A field is a Python descriptor which defines getter/setter methods for
 its related attribute.
 """
 import datetime
-import sys
 
 # from odoorpc import error
 from odoorpc.models import IncrementalRecords, Model
@@ -23,21 +22,9 @@ def is_int(value):
         return False
 
 
-# Python 2
-if sys.version_info[0] < 3:
-
-    def is_string(value):
-        """Return `True` if ``value`` is a string."""
-        # noqa: F821
-        return isinstance(value, basestring)  # noqa: F821
-
-
-# Python >= 3
-else:
-
-    def is_string(value):
-        """Return `True` if ``value`` is a string."""
-        return isinstance(value, str)
+def is_string(value):
+    """Return `True` if ``value`` is a string."""
+    return isinstance(value, str)
 
 
 def odoo_tuple_in(iterable):

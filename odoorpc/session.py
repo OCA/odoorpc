@@ -6,14 +6,7 @@ in `OdooRPC`.
 """
 import os
 import stat
-import sys
-
-# Python 2
-if sys.version_info[0] < 3:
-    from ConfigParser import SafeConfigParser as ConfigParser
-# Python >= 3
-else:
-    from configparser import ConfigParser
+from configparser import ConfigParser
 
 
 def get_all(rc_file="~/.odoorpcrc"):

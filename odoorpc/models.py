@@ -7,17 +7,9 @@ methods proposed by a data model.
 
 __all__ = ["Model"]
 
-import sys
-
 from odoorpc import error
 
-# Python 2
-if sys.version_info[0] < 3:
-    # noqa: F821
-    NORMALIZED_TYPES = (int, long, str, unicode)  # noqa: F821
-# Python >= 3
-else:
-    NORMALIZED_TYPES = (int, str, bytes)
+NORMALIZED_TYPES = (int, str, bytes)
 
 
 FIELDS_RESERVED = ["id", "ids", "__odoo__", "__osv__", "__data__", "env"]

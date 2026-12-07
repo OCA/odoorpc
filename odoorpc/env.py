@@ -3,7 +3,6 @@
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl)
 """Supply the :class:`Environment` class to manage records more efficiently."""
 
-import sys
 import weakref
 
 from odoorpc import fields
@@ -306,11 +305,6 @@ class Environment(object):
         :return: a :class:`odoorpc.models.Model` class
         """
         cls_name = model.replace(".", "_")
-        # Hack for Python 2 (no need to do this for Python 3)
-        if sys.version_info[0] < 3:
-            # noqa: F821
-            if isinstance(cls_name, unicode):  # noqa: F821
-                cls_name = cls_name.encode("utf-8")
         # Retrieve server fields info and generate corresponding local fields
         attrs = {
             "_env": self,

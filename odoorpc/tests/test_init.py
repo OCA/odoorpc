@@ -1,17 +1,10 @@
 # -*- coding: utf-8 -*-
 
-import sys
+from urllib.error import URLError
+from urllib.request import BaseHandler, build_opener
 
 import odoorpc
 from odoorpc.tests import BaseTestCase
-
-# Python 2
-if sys.version_info.major < 3:
-    from urllib2 import BaseHandler, URLError, build_opener
-# Python >= 3
-else:
-    from urllib.error import URLError
-    from urllib.request import BaseHandler, build_opener
 
 
 class TestInit(BaseTestCase):

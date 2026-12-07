@@ -4,29 +4,17 @@
 """Provide the :class:`DB` class to manage the server databases."""
 import base64
 import io
-import sys
+from html.parser import HTMLParser
+
+import requests
 
 from odoorpc import error
 from odoorpc.tools import v
 from odoorpc.rpc.jsonrpclib import Secret, Bloat
 
-# Python 2
-if sys.version_info[0] < 3:
 
-    def encode2bytes(data):
-        return data
-
-    import requests
-
-
-# Python >= 3
-else:
-    from html.parser import HTMLParser
-
-    import requests
-
-    def encode2bytes(data):
-        return bytes(data, "ascii")
+def encode2bytes(data):
+    return bytes(data, "ascii")
 
 
 def raise_for_status(response):

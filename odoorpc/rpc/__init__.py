@@ -8,20 +8,12 @@ Web controllers of `Odoo` expose two kinds of methods: `json` and `http`.
 These methods can be accessed from the connectors of this module.
 """
 import json
-import sys
+from http.cookiejar import CookieJar
+from urllib.error import HTTPError
+from urllib.request import HTTPCookieProcessor, build_opener
 
 from odoorpc.rpc import error, jsonrpclib
 from odoorpc.tools import v
-
-# Python 2
-if sys.version_info[0] < 3:
-    from cookielib import CookieJar
-    from urllib2 import HTTPCookieProcessor, HTTPError, build_opener
-# Python >= 3
-else:
-    from http.cookiejar import CookieJar
-    from urllib.request import HTTPCookieProcessor, build_opener
-    from urllib.error import HTTPError
 
 
 class Connector(object):

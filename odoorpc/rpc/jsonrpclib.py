@@ -3,59 +3,36 @@
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl)
 """Provides the :class:`ProxyJSON` class for JSON-RPC requests."""
 import copy
+import io
 import json
 import logging
 import random
-import sys
-
-# Python 2
-if sys.version_info[0] < 3:
-    from cookielib import CookieJar
-    from urllib2 import HTTPCookieProcessor, Request, build_opener
-    from urllib import urlencode
-
-    def encode_data(data):
-        return data
-
-    def decode_data(data):
-        return data
-
-    class Secret(unicode):  # noqa: F821
-        """Used to hide sensitive string RPC parameters in logs."""
-
-        MASK = "**********"
-
-    class Bloat(unicode):  # noqa: F821
-        """Used to replace bloated string RPC parameters in logs."""
-
-        MASK = "<...>"
+from http.cookiejar import CookieJar
+from urllib.parse import urlencode
+from urllib.request import HTTPCookieProcessor, Request, build_opener
 
 
-# Python >= 3
-else:
-    import io
-    from http.cookiejar import CookieJar
-    from urllib.request import HTTPCookieProcessor, Request, build_opener
-    from urllib.parse import urlencode
+def encode_data(data):
+    try:
+        return bytes(data, "utf-8")
+    except:  # noqa: E722
+        return bytes(data)
 
-    def encode_data(data):
-        try:
-            return bytes(data, "utf-8")
-        except:  # noqa: E722
-            return bytes(data)
 
-    def decode_data(data):
-        return io.StringIO(data.read().decode("utf-8"))
+def decode_data(data):
+    return io.StringIO(data.read().decode("utf-8"))
 
-    class Secret(str):
-        """Used to hide sensitive string RPC parameters in logs."""
 
-        MASK = "**********"
+class Secret(str):
+    """Used to hide sensitive string RPC parameters in logs."""
 
-    class Bloat(str):
-        """Used to replace bloated string RPC parameters in logs."""
+    MASK = "**********"
 
-        MASK = "<...>"
+
+class Bloat(str):
+    """Used to replace bloated string RPC parameters in logs."""
+
+    MASK = "<...>"
 
 
 LOG_JSON_SEND_MSG = "(JSON,send) %(url)s %(data)s"
