@@ -1,4 +1,33 @@
-[tool.black]
-line-length = 79
-fast = 'True'
-skip-string-normalization = 'True'
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "OdooRPC"
+version = "0.10.1"
+description = "OdooRPC is a Python package providing an easy way to pilot your Odoo servers through RPC."
+readme = "README.rst"
+requires-python = ">=3.11"
+license = "LGPL-3.0-or-later"
+authors = [{ name = "Sebastien Alix", email = "seb@usr-src.org" }]
+keywords = ["odoo", "rpc", "jsonrpc", "odoorpc", "client", "library"]
+dependencies = ["requests"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Framework :: Odoo",
+]
+
+[project.urls]
+Homepage = "https://github.com/OCA/odoorpc"
+
+[tool.setuptools]
+packages = ["odoorpc", "odoorpc.rpc"]
+
+[tool.ruff]
+target-version = "py311"

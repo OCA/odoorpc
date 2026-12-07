@@ -1,61 +1,37 @@
-# -*- coding: utf-8 -*-
 # Copyright 2014 Sébastien Alix
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl)
 """Provides the :class:`ProxyJSON` class for JSON-RPC requests."""
 import copy
+import io
 import json
 import logging
 import random
-import sys
-
-# Python 2
-if sys.version_info[0] < 3:
-    from cookielib import CookieJar
-    from urllib2 import HTTPCookieProcessor, Request, build_opener
-    from urllib import urlencode
-
-    def encode_data(data):
-        return data
-
-    def decode_data(data):
-        return data
-
-    class Secret(unicode):  # noqa: F821
-        """Used to hide sensitive string RPC parameters in logs."""
-
-        MASK = "**********"
-
-    class Bloat(unicode):  # noqa: F821
-        """Used to replace bloated string RPC parameters in logs."""
-
-        MASK = "<...>"
+from http.cookiejar import CookieJar
+from urllib.parse import urlencode
+from urllib.request import HTTPCookieProcessor, Request, build_opener
 
 
-# Python >= 3
-else:
-    import io
-    from http.cookiejar import CookieJar
-    from urllib.request import HTTPCookieProcessor, Request, build_opener
-    from urllib.parse import urlencode
+def encode_data(data):
+    try:
+        return bytes(data, "utf-8")
+    except:  # noqa: E722
+        return bytes(data)
 
-    def encode_data(data):
-        try:
-            return bytes(data, "utf-8")
-        except:  # noqa: E722
-            return bytes(data)
 
-    def decode_data(data):
-        return io.StringIO(data.read().decode("utf-8"))
+def decode_data(data):
+    return io.StringIO(data.read().decode("utf-8"))
 
-    class Secret(str):
-        """Used to hide sensitive string RPC parameters in logs."""
 
-        MASK = "**********"
+class Secret(str):
+    """Used to hide sensitive string RPC parameters in logs."""
 
-    class Bloat(str):
-        """Used to replace bloated string RPC parameters in logs."""
+    MASK = "**********"
 
-        MASK = "<...>"
+
+class Bloat(str):
+    """Used to replace bloated string RPC parameters in logs."""
+
+    MASK = "<...>"
 
 
 LOG_JSON_SEND_MSG = "(JSON,send) %(url)s %(data)s"
@@ -95,7 +71,7 @@ def get_json_log_data(data):
     return log_data
 
 
-class Proxy(object):
+class Proxy:
     """Base class to implement a proxy to perform requests."""
 
     def __init__(self, host, port, timeout=120, ssl=False, opener=None):
@@ -194,7 +170,7 @@ class ProxyHTTP(Proxy):
         full_url = self._get_full_url(url)
         logger.debug(
             LOG_HTTP_SEND_MSG,
-            {"url": full_url, "data": data and " (%s)" % data or ""},
+            {"url": full_url, "data": data and f" ({data})" or ""},
         )
         kwargs = {"url": full_url}
         if data:
@@ -214,14 +190,14 @@ class ProxyHTTP(Proxy):
             LOG_HTTP_RECV_MSG,
             {
                 "url": full_url,
-                "data": data and " (%s)" % data or "",
+                "data": data and f" ({data})" or "",
                 "result": response,
             },
         )
         return response
 
 
-class URLBuilder(object):
+class URLBuilder:
     """Auto-builds an URL while getting its attributes.
     Used by the :class:`ProxyJSON` and :class:`ProxyHTTP` classes.
     """

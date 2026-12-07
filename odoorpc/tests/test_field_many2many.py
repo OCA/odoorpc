@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 import time
 
 from odoorpc.models import Model
@@ -14,7 +12,7 @@ class TestFieldMany2many(LoginTestCase):
         self.u0_id = self.user_obj.create(
             {
                 "name": "TestMany2many User 1",
-                "login": "test_m2m_u1_%s" % time.time(),
+                "login": f"test_m2m_u1_{time.time()}",
             },
         )
         self.g1_id = self.group_obj.create({"name": "Group 1"})
@@ -29,7 +27,7 @@ class TestFieldMany2many(LoginTestCase):
         self.u1_id = self.user_obj.create(
             {
                 "name": "TestMany2many User 2",
-                "login": "test_m2m_u2_%s" % time.time(),
+                "login": f"test_m2m_u2_{time.time()}",
                 self.groups_field: [(4, self.g1_id), (4, self.g2_id)],
             },
         )

@@ -38,9 +38,7 @@ class ModelDoc:
         if self.has_model(model_name):
             return
         try:
-            self._cache[model_name] = self._odoo.json(
-                "/doc-bearer/%s.json" % model_name
-            )
+            self._cache[model_name] = self._odoo.json(f"/doc-bearer/{model_name}.json")
         except HTTPError:
             return
 

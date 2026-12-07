@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 import time
 
 from odoorpc import error
@@ -18,7 +16,7 @@ class TestModel(LoginTestCase):
         self.p2_id = self.partner_obj.create({"name": "Child 2"})
         self.group_obj = self.odoo.env["res.groups"]
         self.u0_id = self.user_obj.create(
-            {"name": "TestOdooRPC", "login": "test_%s" % time.time()}
+            {"name": "TestOdooRPC", "login": f"test_{time.time()}"}
         )
         self.g1_id = self.group_obj.create({"name": "Group 1"})
         self.g2_id = self.group_obj.create({"name": "Group 2"})
@@ -139,7 +137,7 @@ class TestModel(LoginTestCase):
         self.assertEqual(Product.env.lang, "en_US")
         product_en = Product.browse(product_id)
         self.assertEqual(product_en.name, name_en)
-        new_name_fr = "%s (nouveau)" % name_fr
+        new_name_fr = f"{name_fr} (nouveau)"
         product_fr.name = new_name_fr
         product_fr = product_fr.with_context()  # Refresh the recordset
         self.assertEqual(product_fr.name, new_name_fr)

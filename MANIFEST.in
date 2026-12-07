@@ -4,4 +4,3 @@ include LICENSE
 include README.rst
 include docs/Makefile docs/make.bat
 recursive-include docs/source *
-recursive-include sphinx_ext *

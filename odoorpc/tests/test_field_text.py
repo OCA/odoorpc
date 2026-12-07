@@ -1,21 +1,8 @@
-# -*- coding: utf-8 -*-
-
-import sys
-
 from odoorpc.tests import LoginTestCase
 
-# Python 2
-if sys.version_info.major < 3:
 
-    def is_string(arg):
-        return isinstance(arg, str) or isinstance(arg, unicode)  # noqa: F821
-
-
-# Python >= 3
-else:
-
-    def is_string(arg):
-        return isinstance(arg, str)
+def is_string(arg):
+    return isinstance(arg, str)
 
 
 class TestFieldText(LoginTestCase):

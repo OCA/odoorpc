@@ -10,16 +10,16 @@ objects (see the :func:`browse <odoorpc.models.Model.browse>` method):
 ================  ==============================
 `Odoo` fields     Python types used in `OdooRPC`
 ================  ==============================
-fields.Binary     unicode or str
+fields.Binary     str
 fields.Boolean    bool
-fields.Char       unicode or str
+fields.Char       str
 fields.Date       `datetime <http://docs.python.org/library/datetime.html>`_.date
 fields.Datetime   `datetime <http://docs.python.org/library/datetime.html>`_.datetime
 fields.Float      float
 fields.Integer    integer
-fields.Selection  unicode or str
-fields.Text       unicode or str
-fields.Html       unicode or str
+fields.Selection  str
+fields.Text       str
+fields.Html       str
 fields.Many2one   ``Recordset``
 fields.One2many   ``Recordset``
 fields.Many2many  ``Recordset``

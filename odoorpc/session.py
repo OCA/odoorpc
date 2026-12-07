@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright 2014 Sébastien Alix
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl)
 """This module contains some helper functions used to save and load sessions
@@ -6,14 +5,7 @@ in `OdooRPC`.
 """
 import os
 import stat
-import sys
-
-# Python 2
-if sys.version_info[0] < 3:
-    from ConfigParser import SafeConfigParser as ConfigParser
-# Python >= 3
-else:
-    from configparser import ConfigParser
+from configparser import ConfigParser
 
 
 def get_all(rc_file="~/.odoorpcrc"):
@@ -114,7 +106,7 @@ def get(name, rc_file="~/.odoorpcrc"):
     conf = ConfigParser()
     conf.read([os.path.expanduser(rc_file)])
     if not conf.has_section(name):
-        raise ValueError("'{}' session does not exist in {}".format(name, rc_file))
+        raise ValueError(f"'{name}' session does not exist in {rc_file}")
     return {
         "type": conf.get(name, "type"),
         "host": conf.get(name, "host"),
@@ -180,7 +172,7 @@ def remove(name, rc_file="~/.odoorpcrc"):
     conf = ConfigParser()
     conf.read([os.path.expanduser(rc_file)])
     if not conf.has_section(name):
-        raise ValueError("'{}' session does not exist in {}".format(name, rc_file))
+        raise ValueError(f"'{name}' session does not exist in {rc_file}")
     conf.remove_section(name)
     with open(os.path.expanduser(rc_file), "wb") as file_:
         conf.write(file_)

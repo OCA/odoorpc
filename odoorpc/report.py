@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright 2014 Sébastien Alix
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl)
 """This module provide the :class:`Report` class to list available reports and
@@ -19,7 +18,7 @@ def encode2bytes(data):
     return data
 
 
-class Report(object):
+class Report:
     """The `Report` class represents the report management service.
 
     It provides methods to list and download available reports from the server.
@@ -88,15 +87,6 @@ class Report(object):
             ...         fileno = report_file.write(report.read())   # Python 3
             ...
 
-        *Python 2:*
-
-        :return: `io.BytesIO`
-        :raise: :class:`odoorpc.error.RPCError` (wrong parameters)
-        :raise: `ValueError`  (received invalid data)
-        :raise: `urllib2.URLError`  (connection error)
-
-        *Python 3:*
-
         :return: `io.BytesIO`
         :raise: :class:`odoorpc.error.RPCError` (wrong parameters)
         :raise: `ValueError`  (received invalid data)
@@ -113,7 +103,7 @@ class Report(object):
             report_ids = IrReport.search([("report_name", "=", name)])
             report_id = report_ids and report_ids[0] or False
             if not report_id:
-                raise ValueError("The report '%s' does not exist." % name)
+                raise ValueError(f"The report '{name}' does not exist.")
             return report_id
 
         report_id = check_report(name)
@@ -157,8 +147,6 @@ class Report(object):
             )
             if "result" not in data and not data["result"].get("result"):
                 raise ValueError("Received invalid data.")
-            # Encode to bytes forced to be compatible with Python 3.2
-            # (its 'base64.standard_b64decode()' function only accepts bytes)
             result = encode2bytes(data["result"]["result"])
             content = base64.standard_b64decode(result)
             return io.BytesIO(content)
@@ -194,13 +182,6 @@ class Report(object):
             >>> any(data['report_name'] == 'account.report_invoice'
             ...     for data in odoo.report.list()[inv_model])
             True
-
-        *Python 2:*
-
-        :return: `list` of dictionaries
-        :raise: `urllib2.URLError` (connection error)
-
-        *Python 3:*
 
         :return: `list` of dictionaries
         :raise: `urllib.error.URLError` (connection error)

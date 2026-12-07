@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright 2014 Sébastien Alix
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl)
 """This module provides `Connector` classes to communicate with an `Odoo`
@@ -8,23 +7,15 @@ Web controllers of `Odoo` expose two kinds of methods: `json` and `http`.
 These methods can be accessed from the connectors of this module.
 """
 import json
-import sys
+from http.cookiejar import CookieJar
+from urllib.error import HTTPError
+from urllib.request import HTTPCookieProcessor, build_opener
 
 from odoorpc.rpc import error, jsonrpclib
 from odoorpc.tools import v
 
-# Python 2
-if sys.version_info[0] < 3:
-    from cookielib import CookieJar
-    from urllib2 import HTTPCookieProcessor, HTTPError, build_opener
-# Python >= 3
-else:
-    from http.cookiejar import CookieJar
-    from urllib.request import HTTPCookieProcessor, build_opener
-    from urllib.error import HTTPError
 
-
-class Connector(object):
+class Connector:
     """Connector base class defining the interface used
     to interact with a server.
     """
@@ -203,7 +194,7 @@ class ConnectorJSONRPC(Connector):
         deserialize=True,
         opener=None,
     ):
-        super(ConnectorJSONRPC, self).__init__(host, port, timeout, version)
+        super().__init__(host, port, timeout, version)
         self.deserialize = deserialize
         # One URL opener (with cookies handling) shared between
         # JSON and HTTP requests
@@ -312,9 +303,7 @@ class ConnectorJSONRPCSSL(ConnectorJSONRPC):
         deserialize=True,
         opener=None,
     ):
-        super(ConnectorJSONRPCSSL, self).__init__(
-            host, port, timeout, version, opener=opener
-        )
+        super().__init__(host, port, timeout, version, opener=opener)
         self._proxy_json, self._proxy_json2, self._proxy_http = self._get_proxies()
 
     @property

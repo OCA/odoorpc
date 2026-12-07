@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-
 # Copyright 2014 Sébastien Alix
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl)
 """Supply the :class:`Environment` class to manage records more efficiently."""
 
-import sys
 import weakref
 
 from odoorpc import fields
@@ -13,7 +11,7 @@ from odoorpc.tools import v
 FIELDS_RESERVED = ["id", "ids", "__odoo__", "__osv__", "__data__", "env"]
 
 
-class Environment(object):
+class Environment:
     """An environment wraps data like the user ID, context or current database
     name, and provides an access to data model proxies.
 
@@ -42,9 +40,7 @@ class Environment(object):
         self._dirty = weakref.WeakSet()  # set of records updated locally
 
     def __repr__(self):
-        return "Environment(db={}, uid={}, context={})".format(
-            repr(self._db), self._uid, self._context
-        )
+        return f"Environment(db={self._db!r}, uid={self._uid}, context={self._context})"
 
     @property
     def dirty(self):
@@ -306,11 +302,6 @@ class Environment(object):
         :return: a :class:`odoorpc.models.Model` class
         """
         cls_name = model.replace(".", "_")
-        # Hack for Python 2 (no need to do this for Python 3)
-        if sys.version_info[0] < 3:
-            # noqa: F821
-            if isinstance(cls_name, unicode):  # noqa: F821
-                cls_name = cls_name.encode("utf-8")
         # Retrieve server fields info and generate corresponding local fields
         attrs = {
             "_env": self,

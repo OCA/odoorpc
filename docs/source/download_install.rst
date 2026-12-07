@@ -24,7 +24,7 @@ The project is hosted on `GitHub <https://github.com/OCA/odoorpc>`_.
 To get the last development sources (``master`` branch), just type::
 
     $ git clone https://github.com/OCA/odoorpc.git
-    $ cd odoorpc/ && python setup.py install
+    $ cd odoorpc/ && pip install .
 
 Contribute
 ----------

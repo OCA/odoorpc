@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 from odoorpc.models import Model
 from odoorpc.tests import LoginTestCase
 from odoorpc.tools import v
@@ -43,7 +41,7 @@ class TestFieldReference(LoginTestCase):
             vals = Menu.default_get(fields_list)
             vals["name"] = "ODOORPC TEST (fields.Reference)"
             action = self.odoo.env.ref("base.action_partner_form")
-            vals["action"] = "{},{}".format(action._name, action.id)
+            vals["action"] = f"{action._name},{action.id}"
             menu_id = Menu.create(vals)
             # Test field containing a value
             menu = Menu.browse(menu_id)
