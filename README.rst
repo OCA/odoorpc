@@ -94,9 +94,9 @@ generator::
 
     pip install sphinx
 
-Then, you can use the ``build_doc`` option of the ``setup.py``::
+Then, build it with::
 
-    python setup.py build_doc
+    sphinx-build docs/source docs/build/html
 
 The generated documentation will be in the ``./docs/build/html`` directory.
 
