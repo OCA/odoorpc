@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright 2014 Sébastien Alix
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl)
 """Provides the :class:`ProxyJSON` class for JSON-RPC requests."""
@@ -72,7 +71,7 @@ def get_json_log_data(data):
     return log_data
 
 
-class Proxy(object):
+class Proxy:
     """Base class to implement a proxy to perform requests."""
 
     def __init__(self, host, port, timeout=120, ssl=False, opener=None):
@@ -171,7 +170,7 @@ class ProxyHTTP(Proxy):
         full_url = self._get_full_url(url)
         logger.debug(
             LOG_HTTP_SEND_MSG,
-            {"url": full_url, "data": data and " (%s)" % data or ""},
+            {"url": full_url, "data": data and f" ({data})" or ""},
         )
         kwargs = {"url": full_url}
         if data:
@@ -191,14 +190,14 @@ class ProxyHTTP(Proxy):
             LOG_HTTP_RECV_MSG,
             {
                 "url": full_url,
-                "data": data and " (%s)" % data or "",
+                "data": data and f" ({data})" or "",
                 "result": response,
             },
         )
         return response
 
 
-class URLBuilder(object):
+class URLBuilder:
     """Auto-builds an URL while getting its attributes.
     Used by the :class:`ProxyJSON` and :class:`ProxyHTTP` classes.
     """

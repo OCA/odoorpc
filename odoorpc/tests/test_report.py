@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 import tempfile
 
 from odoorpc.tests import LoginTestCase
@@ -19,8 +17,7 @@ class TestReport(LoginTestCase):
                 file_.write(report.read())
         except NotImplementedError:
             self.skipTest(
-                "Report downloading is not supported in version %s"
-                % (self.odoo.version)
+                f"Report downloading is not supported in version {self.odoo.version}"
             )
 
     def test_report_download_wrong_report_name(self):

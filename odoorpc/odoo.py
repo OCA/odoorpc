@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright 2014 Sébastien Alix
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl)
 """This module contains the ``ODOO`` class which is the entry point to manage
@@ -14,7 +13,7 @@ from odoorpc.rpc import HTTPError
 from odoorpc.rpc.jsonrpclib import Secret
 
 
-class ODOO(object):
+class ODOO:
     """Return a new instance of the :class:`ODOO` class.
     `JSON-RPC` protocol is used to make requests, and the respective values
     for the `protocol` parameter are ``jsonrpc`` (default) and ``jsonrpc+ssl``.
@@ -546,7 +545,7 @@ class ODOO(object):
                 )
             try:
                 return self.json(
-                    "/json/2/{model}/{method}".format(model=model, method=method),
+                    f"/json/2/{model}/{method}",
                     kwargs,
                 )
             except HTTPError as exc:
@@ -613,7 +612,7 @@ class ODOO(object):
                 )
             try:
                 return self.json(
-                    "/json/2/{model}/{method}".format(model=model, method=method),
+                    f"/json/2/{model}/{method}",
                     kwargs,
                 )
             except HTTPError as exc:
@@ -742,7 +741,7 @@ class ODOO(object):
         data = session.get(name, rc_file)
         if data.get("type") != cls.__name__:
             raise error.InternalError(
-                "'{}' session is not of type '{}'".format(name, cls.__name__)
+                f"'{name}' session is not of type '{cls.__name__}'"
             )
         odoo = cls(
             host=data["host"],
@@ -806,6 +805,6 @@ class ODOO(object):
         data = session.get(name, rc_file)
         if data.get("type") != cls.__name__:
             raise error.InternalError(
-                "'{}' session is not of type '{}'".format(name, cls.__name__)
+                f"'{name}' session is not of type '{cls.__name__}'"
             )
         return session.remove(name, rc_file)

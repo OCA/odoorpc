@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright 2014 Sébastien Alix
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl)
 """Provide the :class:`Model` class which allow to access dynamically to all
@@ -24,7 +23,7 @@ def _normalize_ids(ids):
     return list(ids)
 
 
-class IncrementalRecords(object):
+class IncrementalRecords:
     """A helper class used internally by __iadd__ and __isub__ methods.
     Afterwards, field descriptors can adapt their behaviour when an instance of
     this class is set.
@@ -42,7 +41,7 @@ class MetaModel(type):
     def __getattr__(cls, method):
         """Provide a dynamic access to a RPC method."""
         if method.startswith("_"):
-            return super(MetaModel, cls).__getattr__(method)
+            return super().__getattr__(method)
 
         def rpc_method(*args, **kwargs):
             """Return the result of the RPC request."""
@@ -55,7 +54,7 @@ class MetaModel(type):
     def __repr__(cls):
         if not hasattr(cls, "_name"):
             return super().__repr__()
-        return "Model(%r)" % (cls._name)
+        return f"Model({cls._name!r})"
 
     @property
     def env(cls):
@@ -167,7 +166,7 @@ class Model(BaseModel):
     _columns = {}  # {field: field object}
 
     def __init__(self):
-        super(Model, self).__init__()
+        super().__init__()
         self._env_local = None
         self._from_record = None
         self._ids = []
@@ -350,9 +349,7 @@ class Model(BaseModel):
             ids_in_error = set(self.ids) - ids_fetched
             if ids_in_error:
                 raise ValueError(
-                    "There is no '{model}' record with IDs {ids}.".format(
-                        model=self._name, ids=list(ids_in_error)
-                    )
+                    f"There is no '{self._name}' record with IDs {list(ids_in_error)}."
                 )
         # No ID: fields filled with default values
         else:
@@ -377,7 +374,7 @@ class Model(BaseModel):
 
         """
         if method.startswith("_"):
-            return super(Model, self).__getattr__(method)
+            return super().__getattr__(method)
 
         def rpc_method(*args, **kwargs):
             """Return the result of the RPC request."""
@@ -412,7 +409,7 @@ class Model(BaseModel):
         return other.__class__ != self.__class__ or self.id != other.id
 
     def __repr__(self):
-        return "Recordset({!r}, {})".format(self._name, self.ids)
+        return f"Recordset({self._name!r}, {self.ids})"
 
     def __iter__(self):
         """Return an iterator over `self`."""

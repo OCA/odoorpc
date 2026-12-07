@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 from urllib.error import URLError
 from urllib.request import BaseHandler, build_opener
 

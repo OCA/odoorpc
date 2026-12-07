@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright 2014 Sébastien Alix
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl)
 """This module contains all exceptions raised by `OdooRPC` when an error
@@ -78,7 +77,7 @@ class RPCError(Error):
         return self.args and self.args[0] or ""
 
     def __repr__(self):
-        return "{}({})".format(self.__class__.__name__, repr(self.args[0]))
+        return f"{self.__class__.__name__}({repr(self.args[0])})"
 
 
 class InternalError(Error):

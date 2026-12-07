@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright 2014 Sébastien Alix
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl)
 """This module contains classes representing the fields supported by Odoo.
@@ -87,7 +86,7 @@ def records2ids(iterable):
     return [record2id(elt) for elt in iterable]
 
 
-class BaseField(object):
+class BaseField:
     """Field which all other fields inherit.
     Manage common metadata.
     """
@@ -129,11 +128,11 @@ class BaseField(object):
                 value = getattr(self, attr)
                 if value:
                     if is_string(value):
-                        attrs_rep.append("{}='{}'".format(attr, value))
+                        attrs_rep.append(f"{attr}='{value}'")
                     else:
-                        attrs_rep.append("{}={}".format(attr, value))
+                        attrs_rep.append(f"{attr}={value}")
         attrs_rep = ", ".join(attrs_rep)
-        return "{}({})".format(self.type, attrs_rep)
+        return f"{self.type}({attrs_rep})"
 
     def check_required(self, value):
         """Check the value if the field is required.
@@ -155,10 +154,10 @@ class BaseField(object):
                 raise ValueError("Value supplied has to be a string")
             if len(value) > self.size:
                 raise ValueError(
-                    "Lenght of the '{}' is limited to {}".format(self.name, self.size)
+                    f"Lenght of the '{self.name}' is limited to {self.size}"
                 )
         if self.required and not self.check_required(value):
-            raise ValueError("'{}' field is required".format(self.name))
+            raise ValueError(f"'{self.name}' field is required")
         return value
 
     def store(self, record, value):
@@ -170,7 +169,7 @@ class Binary(BaseField):
     """Equivalent of the `fields.Binary` class."""
 
     def __init__(self, name, data):
-        super(Binary, self).__init__(name, data)
+        super().__init__(name, data)
 
     def __get__(self, instance, owner):
         value = instance._values[self.name][instance.id]
@@ -183,14 +182,14 @@ class Binary(BaseField):
             value = False
         value = self.check_value(value)
         instance._values_to_write[self.name][instance.id] = value
-        super(Binary, self).__set__(instance, value)
+        super().__set__(instance, value)
 
 
 class Boolean(BaseField):
     """Equivalent of the `fields.Boolean` class."""
 
     def __init__(self, name, data):
-        super(Boolean, self).__init__(name, data)
+        super().__init__(name, data)
 
     def __get__(self, instance, owner):
         value = instance._values[self.name][instance.id]
@@ -202,14 +201,14 @@ class Boolean(BaseField):
         value = bool(value)
         value = self.check_value(value)
         instance._values_to_write[self.name][instance.id] = value
-        super(Boolean, self).__set__(instance, value)
+        super().__set__(instance, value)
 
 
 class Char(BaseField):
     """Equivalent of the `fields.Char` class."""
 
     def __init__(self, name, data):
-        super(Char, self).__init__(name, data)
+        super().__init__(name, data)
 
     def __get__(self, instance, owner):
         value = instance._values[self.name].get(instance.id)
@@ -222,7 +221,7 @@ class Char(BaseField):
             value = False
         value = self.check_value(value)
         instance._values_to_write[self.name][instance.id] = value
-        super(Char, self).__set__(instance, value)
+        super().__set__(instance, value)
 
 
 class Date(BaseField):
@@ -231,7 +230,7 @@ class Date(BaseField):
     pattern = "%Y-%m-%d"
 
     def __init__(self, name, data):
-        super(Date, self).__init__(name, data)
+        super().__init__(name, data)
 
     def __get__(self, instance, owner):
         value = instance._values[self.name].get(instance.id) or False
@@ -246,10 +245,10 @@ class Date(BaseField):
     def __set__(self, instance, value):
         value = self.check_value(value)
         instance._values_to_write[self.name][instance.id] = value
-        super(Date, self).__set__(instance, value)
+        super().__set__(instance, value)
 
     def check_value(self, value):
-        super(Date, self).check_value(value)
+        super().check_value(value)
         if isinstance(value, datetime.date):
             value = value.strftime("%Y-%m-%d")
         elif is_string(value):
@@ -267,7 +266,7 @@ class Datetime(BaseField):
     pattern = "%Y-%m-%d %H:%M:%S"
 
     def __init__(self, name, data):
-        super(Datetime, self).__init__(name, data)
+        super().__init__(name, data)
 
     def __get__(self, instance, owner):
         value = instance._values[self.name].get(instance.id)
@@ -282,10 +281,10 @@ class Datetime(BaseField):
     def __set__(self, instance, value):
         value = self.check_value(value)
         instance._values_to_write[self.name][instance.id] = value
-        super(Datetime, self).__set__(instance, value)
+        super().__set__(instance, value)
 
     def check_value(self, value):
-        super(Datetime, self).check_value(value)
+        super().check_value(value)
         if isinstance(value, datetime.datetime):
             value = value.strftime("%Y-%m-%d %H:%M:%S")
         elif is_string(value):
@@ -301,7 +300,7 @@ class Float(BaseField):
     """Equivalent of the `fields.Float` class."""
 
     def __init__(self, name, data):
-        super(Float, self).__init__(name, data)
+        super().__init__(name, data)
 
     def __get__(self, instance, owner):
         value = instance._values[self.name].get(instance.id)
@@ -316,18 +315,18 @@ class Float(BaseField):
             value = False
         value = self.check_value(value)
         instance._values_to_write[self.name][instance.id] = value
-        super(Float, self).__set__(instance, value)
+        super().__set__(instance, value)
 
     def check_required(self, value):
         # Accept 0 values
-        return super(Float, self).check_required() or value == 0
+        return super().check_required() or value == 0
 
 
 class Integer(BaseField):
     """Equivalent of the `fields.Integer` class."""
 
     def __init__(self, name, data):
-        super(Integer, self).__init__(name, data)
+        super().__init__(name, data)
 
     def __get__(self, instance, owner):
         value = instance._values[self.name].get(instance.id)
@@ -342,7 +341,7 @@ class Integer(BaseField):
             value = False
         value = self.check_value(value)
         instance._values_to_write[self.name][instance.id] = value
-        super(Integer, self).__set__(instance, value)
+        super().__set__(instance, value)
 
     def check_required(self, value):
         # Accept 0 values
@@ -353,7 +352,7 @@ class Selection(BaseField):
     """Represent the OpenObject 'fields.selection'"""
 
     def __init__(self, name, data):
-        super(Selection, self).__init__(name, data)
+        super().__init__(name, data)
         self.selection = "selection" in data and data["selection"] or False
 
     def __get__(self, instance, owner):
@@ -367,15 +366,15 @@ class Selection(BaseField):
             value = False
         value = self.check_value(value)
         instance._values_to_write[self.name][instance.id] = value
-        super(Selection, self).__set__(instance, value)
+        super().__set__(instance, value)
 
     def check_value(self, value):
-        super(Selection, self).check_value(value)
+        super().check_value(value)
         selection = [val[0] for val in self.selection]
         if value and value not in selection:
             raise ValueError(
-                "The value '{}' supplied doesn't match with the possible "
-                "values '{}' for the '{}' field".format(value, selection, self.name)
+                f"The value '{value}' supplied doesn't match with the possible "
+                f"values '{selection}' for the '{self.name}' field"
             )
         return value
 
@@ -384,7 +383,7 @@ class Many2many(BaseField):
     """Represent the OpenObject 'fields.many2many'"""
 
     def __init__(self, name, data):
-        super(Many2many, self).__init__(name, data)
+        super().__init__(name, data)
         self.relation = "relation" in data and data["relation"] or False
         self.context = "context" in data and data["context"] or {}
         self.domain = "domain" in data and data["domain"] or False
@@ -427,7 +426,7 @@ class Many2many(BaseField):
             elif not value:
                 value = [(5,)]
         instance._values_to_write[self.name][instance.id] = value
-        super(Many2many, self).__set__(instance, value)
+        super().__set__(instance, value)
 
     def check_value(self, value):
         if value:
@@ -439,7 +438,7 @@ class Many2many(BaseField):
                 raise ValueError(
                     "The value supplied has to be a list, a recordset or 'False'"
                 )
-        return super(Many2many, self).check_value(value)
+        return super().check_value(value)
 
     def store(self, record, value):
         """Store the value in the record."""
@@ -453,7 +452,7 @@ class Many2one(BaseField):
     """Represent the OpenObject 'fields.many2one'"""
 
     def __init__(self, name, data):
-        super(Many2one, self).__init__(name, data)
+        super().__init__(name, data)
         self.relation = "relation" in data and data["relation"] or False
         self.context = "context" in data and data["context"] or {}
         self.domain = "domain" in data and data["domain"] or False
@@ -497,10 +496,10 @@ class Many2one(BaseField):
         # instance.__data__['updated_values'][self.name] = \
         #    o_rel and [o_rel.id, False]
         instance._values_to_write[self.name][instance.id] = o_rel and o_rel.id or False
-        super(Many2one, self).__set__(instance, value)
+        super().__set__(instance, value)
 
     def check_value(self, value):
-        super(Many2one, self).check_value(value)
+        super().check_value(value)
         if value and value._name != self.relation:
             raise ValueError(
                 (
@@ -519,7 +518,7 @@ class One2many(BaseField):
     """Represent the OpenObject 'fields.one2many'"""
 
     def __init__(self, name, data):
-        super(One2many, self).__init__(name, data)
+        super().__init__(name, data)
         self.relation = "relation" in data and data["relation"] or False
         self.context = "context" in data and data["context"] or {}
         self.domain = "domain" in data and data["domain"] or False
@@ -561,7 +560,7 @@ class One2many(BaseField):
             elif not value:
                 value = [(5,)]
         instance._values_to_write[self.name][instance.id] = value
-        super(One2many, self).__set__(instance, value)
+        super().__set__(instance, value)
 
     def check_value(self, value):
         if value:
@@ -573,7 +572,7 @@ class One2many(BaseField):
                 raise ValueError(
                     "The value supplied has to be a list, a recordset or 'False'"
                 )
-        return super(One2many, self).check_value(value)
+        return super().check_value(value)
 
     def store(self, record, value):
         """Store the value in the record."""
@@ -587,7 +586,7 @@ class Reference(BaseField):
     """Represent the OpenObject 'fields.reference'."""
 
     def __init__(self, name, data):
-        super(Reference, self).__init__(name, data)
+        super().__init__(name, data)
         self.context = "context" in data and data["context"] or {}
         self.domain = "domain" in data and data["domain"] or False
         self.selection = "selection" in data and data["selection"] or False
@@ -622,7 +621,7 @@ class Reference(BaseField):
     def __set__(self, instance, value):
         value = self.check_value(value)
         instance._values_to_write[self.name][instance.id] = value
-        super(Reference, self).__set__(instance, value)
+        super().__set__(instance, value)
 
     def _check_relation(self, relation):
         """Raise a `ValueError` if `relation` is not allowed among
@@ -631,10 +630,10 @@ class Reference(BaseField):
         selection = [val[0] for val in self.selection]
         if relation not in selection:
             raise ValueError(
-                (
-                    "The value '{value}' supplied doesn't match with the possible"
-                    " values '{selection}' for the '{field_name}' field"
-                ).format(value=relation, selection=selection, field_name=self.name)
+                
+                    f"The value '{relation}' supplied doesn't match with the possible"
+                    f" values '{selection}' for the '{self.name}' field"
+                
             )
         return relation
 
@@ -642,10 +641,10 @@ class Reference(BaseField):
         if isinstance(value, Model):
             relation = value.__class__.__osv__["name"]
             self._check_relation(relation)
-            value = "{},{}".format(relation, value.id)
-            super(Reference, self).check_value(value)
+            value = f"{relation},{value.id}"
+            super().check_value(value)
         elif is_string(value):
-            super(Reference, self).check_value(value)
+            super().check_value(value)
             parts = value.rpartition(",")
             relation, o_id = parts[0], parts[2]
             relation = relation.strip()
@@ -667,7 +666,7 @@ class Text(BaseField):
     """Equivalent of the `fields.Text` class."""
 
     def __init__(self, name, data):
-        super(Text, self).__init__(name, data)
+        super().__init__(name, data)
 
     def __get__(self, instance, owner):
         value = instance._values[self.name].get(instance.id)
@@ -680,14 +679,14 @@ class Text(BaseField):
             value = False
         value = self.check_value(value)
         instance._values_to_write[self.name][instance.id] = value
-        super(Text, self).__set__(instance, value)
+        super().__set__(instance, value)
 
 
 class Html(Text):
     """Equivalent of the `fields.Html` class."""
 
     def __init__(self, name, data):
-        super(Html, self).__init__(name, data)
+        super().__init__(name, data)
 
 
 class Unknown(BaseField):
@@ -696,7 +695,7 @@ class Unknown(BaseField):
     """
 
     def __init__(self, name, data):
-        super(Unknown, self).__init__(name, data)
+        super().__init__(name, data)
 
     def __get__(self, instance, owner):
         value = instance._values[self.name][instance.id]
@@ -707,7 +706,7 @@ class Unknown(BaseField):
     def __set__(self, instance, value):
         value = self.check_value(value)
         instance._values_to_write[self.name][instance.id] = value
-        super(Unknown, self).__set__(instance, value)
+        super().__set__(instance, value)
 
 
 TYPES_TO_FIELDS = {

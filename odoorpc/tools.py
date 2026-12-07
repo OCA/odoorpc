@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright 2014 Sébastien Alix
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl)
 """This module contains the :class:`Config <odoorpc.config.Config>` class which
@@ -9,7 +8,7 @@ in `OdooRPC`.
 try:
     from collections.abc import MutableMapping
 except ImportError:  # Python 2.7 compatibility
-    from collections import MutableMapping
+    from collections.abc import MutableMapping
 import re
 
 from .error import InternalError
@@ -32,7 +31,7 @@ class Config(MutableMapping):
     """
 
     def __init__(self, odoo, options):
-        super(Config, self).__init__()
+        super().__init__()
         self._odoo = odoo
         self._options = options or {}
 

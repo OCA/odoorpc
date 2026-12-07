@@ -1,14 +1,8 @@
-# -*- coding: utf-8 -*-
 import os
 import time
+import unittest
 
 import odoorpc
-
-try:
-    import unittest2 as unittest
-except ImportError:
-    import unittest
-
 from odoorpc.tools import v
 
 

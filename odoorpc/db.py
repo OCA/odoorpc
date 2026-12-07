@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright 2014 Sébastien Alix
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl)
 """Provide the :class:`DB` class to manage the server databases."""
@@ -19,7 +18,7 @@ def encode2bytes(data):
 
 def raise_for_status(response):
     if response.status_code < 200 or response.status_code > 299:
-        raise error.RPCError("%s - %s " % (response.status_code, response.reason))
+        raise error.RPCError(f"{response.status_code} - {response.reason} ")
     # In case of error, Odoo returns it as an HTML page with HTTP 200
     if "text/html" in response.headers["Content-Type"]:
         parser = AlertHTMLParser()
@@ -40,7 +39,7 @@ class AlertHTMLParser(HTMLParser):
             raise error.RPCError(data)
 
 
-class DB(object):
+class DB:
     """The `DB` class represents the database management service.
     It provides functionalities such as list, create, drop, dump
     and restore databases.

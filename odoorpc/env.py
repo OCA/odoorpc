@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright 2014 Sébastien Alix
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl)
 """Supply the :class:`Environment` class to manage records more efficiently."""
@@ -12,7 +11,7 @@ from odoorpc.tools import v
 FIELDS_RESERVED = ["id", "ids", "__odoo__", "__osv__", "__data__", "env"]
 
 
-class Environment(object):
+class Environment:
     """An environment wraps data like the user ID, context or current database
     name, and provides an access to data model proxies.
 
@@ -41,9 +40,7 @@ class Environment(object):
         self._dirty = weakref.WeakSet()  # set of records updated locally
 
     def __repr__(self):
-        return "Environment(db={}, uid={}, context={})".format(
-            repr(self._db), self._uid, self._context
-        )
+        return f"Environment(db={repr(self._db)}, uid={self._uid}, context={self._context})"
 
     @property
     def dirty(self):
